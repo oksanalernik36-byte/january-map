@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎯 Карта спокойного января</title>
+<style>
+  :root{
+    --bg:#0d0d14;
+    --panel:#15151f;
+    --panel-2:#1c1c28;
+    --text:#e6e6f0;
+    --muted:#8a8aa0;
+    --neon-cyan:#00f0ff;
+    --neon-pink:#ff00e0;
+    --neon-purple:#a855f7;
+    --neon-green:#39ff14;
+    --neon-orange:#ff9f1c;
+    --neon-yellow:#ffe066;
+    --neon-red:#ff4d6d;
+    --border:#2a2a3a;
+  }
+  body.beige{
+    --bg:#f5efe6;
+    --panel:#fbf7f0;
+    --panel-2:#f0e8da;
+    --text:#3a3226;
+    --muted:#8a7f6d;
+    --neon-cyan:#c9a227;
+    --neon-pink:#b5651d;
+    --neon-purple:#8a6f4e;
+    --neon-green:#6b8e23;
+    --neon-orange:#d2691e;
+    --neon-yellow:#c9a227;
+    --neon-red:#a0522d;
+    --border:#e0d5c0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:24px;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Courier New',ui-monospace,monospace;
+    transition:background .3s,color .3s;
+    min-height:100vh;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{
+    border:2px solid var(--neon-cyan);
+    border-radius:14px;
+    padding:20px 24px;
+    box-shadow:0 0 24px color-mix(in srgb,var(--neon-cyan) 40%,transparent);
+    margin-bottom:28px;
+    position:relative;
+  }
+  h1{
+    margin:0 0 6px;font-size:24px;letter-spacing:2px;
+    color:var(--neon-cyan);
+    text-shadow:0 0 10px color-mix(in srgb,var(--neon-cyan) 70%,transparent);
+  }
+  .sub{color:var(--neon-pink);font-size:13px;letter-spacing:1px;}
+  .meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;}
+  .meta label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px;}
+  input[type=text],input[type=date],textarea{
+    width:100%;background:var(--panel-2);border:1px solid var(--border);
+    color:var(--text);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:14px;
+    outline:none;transition:border .2s,box-shadow .2s;
+  }
+  input[type=text]:focus,textarea:focus{
+    border-color:var(--neon-cyan);
+    box-shadow:0 0 10px color-mix(in srgb,var(--neon-cyan) 40%,transparent);
+  }
+  textarea{resize:vertical;min-height:60px;}
+  section{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:22px;
+    transition:border .2s;
+  }
+  section:hover{border-color:var(--accent,var(--border));}
+  h2{
+    margin:0 0 10px;font-size:17px;letter-spacing:1px;
+    color:var(--accent,var(--neon-cyan));
+  }
+  p.hint{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px;}
+  .check{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:10px;border-radius:8px;background:var(--panel-2);
+    margin-bottom:8px;border:1px solid transparent;transition:border .2s;
+  }
+  .check:hover{border-color:var(--accent,var(--border));}
+  .check input[type=checkbox]{
+    width:20px;height:20px;accent-color:var(--accent,var(--neon-cyan));
+    cursor:pointer;flex-shrink:0;margin-top:2px;
+  }
+  .check label{flex:1;cursor:pointer;font-size:14px;line-height:1.4;}
+  .field{
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    font-size:14px;background:var(--panel-2);padding:10px;border-radius:8px;
+    margin-bottom:8px;border:1px solid transparent;transition:border .2s;
+  }
+  .field:hover{border-color:var(--accent,var(--border));}
+  .field input[type=text]{width:auto;flex:1;min-width:80px;}
+  .field .inline{width:90px;flex:0 0 auto;}
+  .toolbar{
+    display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;
+    position:sticky;top:0;z-index:10;
+    background:var(--bg);padding:12px 0;
+  }
+  button{
+    background:transparent;border:1px solid var(--neon-cyan);
+    color:var(--neon-cyan);border-radius:8px;padding:9px 14px;
+    font-family:inherit;font-size:13px;cursor:pointer;letter-spacing:1px;
+    transition:all .2s;
+  }
+  button:hover{
+    background:var(--neon-cyan);color:var(--bg);
+    box-shadow:0 0 14px color-mix(in srgb,var(--neon-cyan) 60%,transparent);
+  }
+  button.pink{border-color:var(--neon-pink);color:var(--neon-pink);}
+  button.pink:hover{background:var(--neon-pink);color:var(--bg);box-shadow:0 0 14px color-mix(in srgb,var(--neon-pink) 60%,transparent);}
+  button.purple{border-color:var(--neon-purple);color:var(--neon-purple);}
+  button.purple:hover{background:var(--neon-purple);color:var(--bg);}
+  .final{
+    border:2px dashed var(--neon-yellow);
+    border-radius:14px;padding:18px 22px;text-align:center;
+    color:var(--neon-yellow);font-size:14px;line-height:1.6;
+    box-shadow:0 0 18px color-mix(in srgb,var(--neon-yellow) 25%,transparent);
+  }
+  .saved{
+    position:fixed;bottom:16px;right:16px;
+    background:var(--neon-green);color:#000;padding:8px 14px;
+    border-radius:8px;font-size:12px;opacity:0;transition:opacity .3s;pointer-events:none;
+  }
+  .saved.show{opacity:1;}
+  @media(max-width:560px){
+    body{padding:14px;}
+    h1{font-size:18px;letter-spacing:1px;}
+    .toolbar{position:static;}
+    .field{flex-direction:column;align-items:stretch;}
+    .field .inline{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>🎯 КАРТА СПОКОЙНОГО ЯНВАРЯ</h1>
+    <div class="sub">✦ заполните до 10 января, чтобы не утонуть в рутине ✦</div>
+    <div class="meta">
+      <div style="flex:1;min-width:180px;">
+        <label for="name">👤 Имя</label>
+        <input type="text" id="name" data-key="name" placeholder="Ваше имя">
+      </div>
+      <div style="flex:0 0 180px;">
+        <label for="date">📅 Дата заполнения</label>
+        <input type="date" id="date" data-key="date">
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button id="btn-theme">🌗 Сменить тему</button>
+    <button id="btn-export-json" class="purple">⬇ JSON</button>
+    <button id="btn-export-md" class="pink">⬇ Markdown</button>
+    <button id="btn-reset" class="pink">🗑 Сброс</button>
+  </div>
+
+  <section style="--accent:var(--neon-purple)">
+    <h2>🧭 1. ГЛАВНАЯ ФОКУС-ТОЧКА МЕСЯЦА</h2>
+    <p class="hint">В январе нельзя делать всё сразу. Выберите <b>ОДНУ</b> главную цель. Если вы сделаете только её — месяц уже будет успешным.</p>
+    <label style="font-size:13px;color:var(--muted)">🎯 Моя цель на январь:</label>
+    <textarea data-key="goal" placeholder="Например: запустить нового бота, написать программу курса или просто полноценно отдохнуть и составить стратегию на год"></textarea>
+  </section>
+
+  <section style="--accent:var(--neon-cyan)">
+    <h2>🤖 2. ЧТО РАБОТАЕТ НА АВТОПИЛОТЕ?</h2>
+    <p class="hint">Вспомните, какие рутинные задачи можно делегировать ботам и no-code инструментам, чтобы они работали, пока вы пьёте глинтвейн.</p>
+    <div id="autopilot"></div>
+  </section>
+
+  <section style="--accent:var(--neon-red)">
+    <h2>🛡 3. МОИ ЖЕЛЕЗНЫЕ ГРАНИЦЫ</h2>
+    <p class="hint">Январь не должен быть похож на утренний час пик. Пропишите правила, чтобы сохранить энергию.</p>
+    <div id="boundaries"></div>
+  </section>
+
+  <section style="--accent:var(--neon-orange)">
+    <h2>🚀 4. ПЛАН НА ПЕРВУЮ НЕДЕЛЮ (только 3 шага!)</h2>
+    <p class="hint">Не пишите список из 50 дел. Напишите только 3 самых важных шага, чтобы плавно войти в ритм.</p>
+    <div id="week"></div>
+  </section>
+
+  <section style="--accent:var(--neon-green)">
+    <h2>🔋 5. МОЙ ИСТОЧНИК ЭНЕРГИИ</h2>
+    <p class="hint">Бизнес — это марафон, а не спринт. Что вы будете делать, чтобы «батарейка» не садилась?</p>
+    <label style="font-size:13px;color:var(--muted)">💡 Мой ритуал восстановления в январе:</label>
+    <textarea data-key="ritual" placeholder="Например: гулять 30 минут без телефона, читать художественную книгу перед сном, пить чай с видом из окна"></textarea>
+  </section>
+
+  <div class="final">
+    ✨ Помните: идеальный январь — это не тот, где вы сделали 100 дел.<br>
+    А тот, где вы сохранили себя, свой бизнес и своё настроение. С Новым годом! ✨
+  </div>
+
+</div>
+<div class="saved" id="saved">✓ сохранено</div>
+
+<script>
+/* ---------- Конфигурация разделов ---------- */
+const SECTIONS = {
+  autopilot: [
+    {id:'a1', text:'Бот выдаёт прайс и условия новым клиентам', on:true,  type:'check'},
+    {id:'a2', text:'Автоответчик в мессенджерах напоминает о моих границах', on:true, type:'check'},
+    {id:'a3', text:'Отложенные посты в канале выходят по расписанию', on:true, type:'check'},
+    {id:'a4', text:'Другое:', type:'field'}
+  ],
+  boundaries: [
+    {id:'b1', text:'Я на связи с', type:'range', before:'', after:'до', tail:'. После этого времени телефон в авиарежиме.'},
+    {id:'b2', text:'Я не беру срочные проекты, если дедлайн «вчера».', type:'check'},
+    {id:'b3', text:'Мой выходной день — это', type:'field', tail:'. В этот день я не открываю ноутбук.'},
+    {id:'b4', text:'Другое:', type:'field'}
+  ],
+  week: [
+    {id:'w1', text:'Разобрать завалы:', type:'field', hint:'Например: ответить на скопившиеся сообщения, проверить почту'},
+    {id:'w2', text:'Создать контент:', type:'field', hint:'Например: написать 3 поста на неделю, записать кружочек'},
+    {id:'w3', text:'Сделать одно важное дело по главной цели:', type:'field', hint:'См. пункт 1'}
+  ]
+};
+
+const STORAGE_KEY = 'karta-yanvarya-v1';
+const THEME_KEY = 'karta-yanvarya-theme';
+
+/* ---------- Рендер ---------- */
+function renderChecklist(containerId, items){
+  const box = document.getElementById(containerId);
+  box.innerHTML = '';
+  items.forEach(it=>{
+    if(it.type === 'check'){
+      const wrap = document.createElement('div');
+      wrap.className = 'check';
+      wrap.innerHTML = `
+        <input type="checkbox" id="${it.id}" data-key="${it.id}" ${it.on?'checked':''}>
+        <label for="${it.id}">${it.text}</label>`;
+      box.appendChild(wrap);
+    } else if(it.type === 'field'){
+      const wrap = document.createElement('div');
+      wrap.className = 'field';
+      wrap.innerHTML = `
+        <span>${it.text}</span>
+        <input type="text" data-key="${it.id}" placeholder="${it.hint||''}" style="flex:1;min-width:120px">
+        ${it.tail?`<span>${it.tail}</span>`:''}`;
+      box.appendChild(wrap);
+    } else if(it.type === 'range'){
+      const wrap = document.createElement('div');
+      wrap.className = 'field';
+      wrap.innerHTML = `
+        <span>${it.text}</span>
+        <input type="text" class="inline" data-key="${it.id}_from" placeholder="09:00">
+        <span>${it.after}</span>
+        <input type="text" class="inline" data-key="${it.id}_to" placeholder="18:00">
+        <span style="flex-basis:100%;font-size:12px;color:var(--muted)">${it.tail}</span>`;
+      box.appendChild(wrap);
+    }
+  });
+}
+
+renderChecklist('autopilot', SECTIONS.autopilot);
+renderChecklist('boundaries', SECTIONS.boundaries);
+renderChecklist('week', SECTIONS.week);
+
+/* ---------- Сбор и сохранение ---------- */
+function collect(){
+  const data = {name:'', date:'', goal:'', ritual:''};
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k = el.dataset.key;
+    if(el.type === 'checkbox') data[k] = el.checked;
+    else data[k] = el.value;
+  });
+  return data;
+}
+
+function fill(data){
+  if(!data) return;
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k = el.dataset.key;
+    if(!(k in data)) return;
+    if(el.type === 'checkbox') el.checked = !!data[k];
+    else el.value = data[k] ?? '';
+  });
+}
+
+let saveTimer;
+function save(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(collect()));
+  const s = document.getElementById('saved');
+  s.classList.add('show');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>s.classList.remove('show'), 1200);
+}
+
+document.addEventListener('input', e=>{
+  if(e.target.matches('[data-key]')) save();
+});
+document.addEventListener('change', e=>{
+  if(e.target.matches('[data-key]')) save();
+});
+
+/* ---------- Загрузка ---------- */
+try{
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(raw) fill(JSON.parse(raw));
+}catch(e){ console.warn('Не удалось загрузить данные', e); }
+
+/* ---------- Тема ---------- */
+function applyTheme(t){
+  document.body.classList.toggle('beige', t === 'beige');
+  localStorage.setItem(THEME_KEY, t);
+}
+applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+document.getElementById('btn-theme').addEventListener('click', ()=>{
+  const cur = localStorage.getItem(THEME_KEY) || 'dark';
+  applyTheme(cur === 'dark' ? 'beige' : 'dark');
+});
+
+/* ---------- Экспорт JSON ---------- */
+function download(filename, content, mime='application/json'){
+  const blob = new Blob([content], {type:mime+';charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+document.getElementById('btn-export-json').addEventListener('click', ()=>{
+  download('karta-yanvarya.json', JSON.stringify(collect(), null, 2));
+});
+
+/* ---------- Экспорт Markdown ---------- */
+function toMarkdown(d){
+  const cb = (k, label)=>`- [${d[k]?'x':' '}] ${label}`;
+  const val = (k)=> (d[k] || '________');
+  return `# 🎯 КАРТА СПОКОЙНОГО ЯНВАРЯ
+
+> ✦ Заполните этот лист до 10 января, чтобы не утонуть в рутине
+
+👤 **Имя:** ${val('name')}  
+📅 **Дата заполнения:** ${val('date')}
+
+---
+
+## 🧭 1. ГЛАВНАЯ ФОКУС-ТОЧКА МЕСЯЦА
+
+**Моя цель на январь:** ${val('goal')}
+
+---
+
+## 🤖 2. ЧТО РАБОТАЕТ НА АВТОПИЛОТЕ?
+
+${cb('a1','Бот выдаёт прайс и условия новым клиентам')}
+${cb('a2','Автоответчик в мессенджерах напоминает о моих границах')}
+${cb('a3','Отложенные посты в канале выходят по расписанию')}
+${cb('a4','Другое: '+val('a4'))}
+
+---
+
+## 🛡 3. МОИ ЖЕЛЕЗНЫЕ ГРАНИЦЫ
+
+- [ ] Я на связи с ${val('b1_from')} до ${val('b1_to')}. После этого времени телефон в авиарежиме.
+${cb('b2','Я не беру срочные проекты, если дедлайн «вчера».')}
+- [ ] Мой выходной день — это ${val('b3')}. В этот день я не открываю ноутбук.
+${cb('b4','Другое: '+val('b4'))}
+
+---
+
+## 🚀 4. ПЛАН НА ПЕРВУЮ НЕДЕЛЮ
+
+- [ ] **Разобрать завалы:** ${val('w1')}
+- [ ] **Создать контент:** ${val('w2')}
+- [ ] **Сделать одно важное дело по главной цели:** ${val('w3')}
+
+---
+
+## 🔋 5. МОЙ ИСТОЧНИК ЭНЕРГИИ
+
+**Мой ритуал восстановления в январе:** ${val('ritual')}
+
+---
+
+> ✨ Помните: идеальный январь — это не тот, где вы сделали 100 дел. А тот, где вы сохранили себя, свой бизнес и своё настроение. С Новым годом! ✨
+`;
+}
+document.getElementById('btn-export-md').addEventListener('click', ()=>{
+  download('karta-yanvarya.md', toMarkdown(collect()), 'text/markdown');
+});
+
+/* ---------- Сброс ---------- */
+document.getElementById('btn-reset').addEventListener('click', ()=>{
+  if(!confirm('Удалить все введённые данные?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    if(el.type === 'checkbox') el.checked = el.defaultChecked;
+    else el.value = '';
+  });
+  // восстановить «включённые по умолчанию» чек-боксы раздела 2
+  ['a1','a2','a3'].forEach(id=>{ const el=document.getElementById(id); if(el) el.checked=true; });
+  save();
+});
+</script>
+</body>
+</html>
